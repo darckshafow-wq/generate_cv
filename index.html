@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Professional Maker | Générateur de CV Premium</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Créez un CV professionnel et moderne en quelques minutes avec notre générateur gratuit. Design premium et téléchargement instantané.">
+    <link rel="stylesheet" href="style.css">
+    <!-- Icons (Lucide-like style via simple emojis for speed, but styled) -->
+</head>
+<body>
+
+<div class="app-container">
+    <header class="app-header">
+        <div class="logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent);"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="8" x2="16" y1="10" y2="10"/><line x1="8" x2="12" y1="14" y2="14"/></svg>
+            CV<span>PRO</span>
+        </div>
+        <nav class="header-nav">
+            <a href="calculator.html" class="nav-link">Calculatrice Demo</a>
+            <span class="header-meta">Édition en direct • Design Premium</span>
+        </nav>
+    </header>
+
+    <main class="workspace">
+        <!-- ══════════ FORMULAIRE (Sidebar Gauche) ══════════ -->
+        <aside class="form-panel" id="sidebar">
+            <form id="cvForm" onsubmit="return false;">
+                <!-- ... Content remains same ... -->
+                
+                <!-- Section: Infos Personnelles -->
+                <div class="section-header">
+                    <div class="section-icon">👤</div>
+                    <h2 class="section-title">Identité</h2>
+                </div>
+
+                <div class="photo-section">
+                    <div class="photo-preview-wrapper" id="photoPreview">
+                        <span style="font-size: 2rem; opacity: 0.2;">👤</span>
+                    </div>
+                    <div class="photo-controls">
+                        <label class="upload-btn" for="photoInput">Changer la photo</label>
+                        <input type="file" id="photoInput" accept="image/*" class="sr-only">
+                        <button type="button" id="btnRemovePhoto" class="btn-remove-photo" onclick="removePhoto()">Supprimer la photo</button>
+                        <span style="font-size: 0.7rem; color: var(--text-muted);">JPG ou PNG, max 2Mo</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <div class="field">
+                        <label for="fPrenom">Prénom</label>
+                        <input type="text" id="fPrenom" placeholder="Jean" oninput="liveUpdate()">
+                    </div>
+                    <div class="field">
+                        <label for="fNom">Nom</label>
+                        <input type="text" id="fNom" placeholder="Dupont" oninput="liveUpdate()">
+                    </div>
+                </div>
+
+                <div class="input-group full">
+                    <div class="field">
+                        <label for="fTitre">Poste recherché</label>
+                        <input type="text" id="fTitre" placeholder="Développeur Fullstack Senior" oninput="liveUpdate()">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <div class="field">
+                        <label for="fTel">Téléphone</label>
+                        <input type="tel" id="fTel" placeholder="06 12 34 56 78" oninput="liveUpdate()">
+                    </div>
+                    <div class="field">
+                        <label for="fEmail">Email</label>
+                        <input type="email" id="fEmail" placeholder="jean.dupont@exemple.com" oninput="liveUpdate()">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <div class="field">
+                        <label for="fVille">Localisation</label>
+                        <input type="text" id="fVille" placeholder="Paris, France" oninput="liveUpdate()">
+                    </div>
+                    <div class="field">
+                        <label for="fLinkedin">LinkedIn (Lien)</label>
+                        <input type="text" id="fLinkedin" placeholder="linkedin.com/in/jeandupont" oninput="liveUpdate()">
+                    </div>
+                </div>
+
+                <!-- Section: Profil -->
+                <div class="section-header">
+                    <div class="section-icon">📝</div>
+                    <h2 class="section-title">Profil</h2>
+                </div>
+                <div class="input-group full">
+                    <div class="field">
+                        <label for="fProfil">Résumé professionnel</label>
+                        <textarea id="fProfil" placeholder="Décrivez votre parcours et vos points forts..." oninput="liveUpdate()"></textarea>
+                    </div>
+                </div>
+
+                <!-- Section: Expériences -->
+                <div class="section-header">
+                    <div class="section-icon">💼</div>
+                    <h2 class="section-title">Expériences</h2>
+                </div>
+                <div id="expContainer"></div>
+                <button type="button" class="btn-add" onclick="addExp()">
+                    <span>+</span> Ajouter une expérience
+                </button>
+
+                <!-- Section: Formation -->
+                <div class="section-header">
+                    <div class="section-icon">🎓</div>
+                    <h2 class="section-title">Formation</h2>
+                </div>
+                <div id="eduContainer"></div>
+                <button type="button" class="btn-add" onclick="addEdu()">
+                    <span>+</span> Ajouter un diplôme
+                </button>
+
+                <!-- Section: Compétences -->
+                <div class="section-header">
+                    <div class="section-icon">⚡</div>
+                    <h2 class="section-title">Compétences</h2>
+                </div>
+                <div id="skillContainer"></div>
+                <button type="button" class="btn-add" onclick="addSkill()">
+                    <span>+</span> Ajouter une compétence
+                </button>
+
+                <!-- Section: Centres d'intérêt -->
+                <div class="section-header">
+                    <div class="section-icon">🎯</div>
+                    <h2 class="section-title">Intérêts</h2>
+                </div>
+                <div class="input-group full">
+                    <div class="field">
+                        <label for="fInterests">Loisirs (séparés par des virgules)</label>
+                        <input type="text" id="fInterests" placeholder="Voyage, Tennis, Guitare" oninput="liveUpdate()">
+                    </div>
+                </div>
+
+                <!-- Section: Design -->
+                <div class="section-header">
+                    <div class="section-icon">🎨</div>
+                    <h2 class="section-title">Design du CV</h2>
+                </div>
+                <div class="field">
+                    <label>Couleur d'accentuation</label>
+                    <div class="color-picker-group">
+                        <div class="color-option active" style="background: #3b82f6;" onclick="setCVAccent('#3b82f6', this)"></div>
+                        <div class="color-option" style="background: #10b981;" onclick="setCVAccent('#10b981', this)"></div>
+                        <div class="color-option" style="background: #ef4444;" onclick="setCVAccent('#ef4444', this)"></div>
+                        <div class="color-option" style="background: #8b5cf6;" onclick="setCVAccent('#8b5cf6', this)"></div>
+                        <div class="color-option" style="background: #f59e0b;" onclick="setCVAccent('#f59e0b', this)"></div>
+                        <div class="color-option" style="background: #0f172a;" onclick="setCVAccent('#0f172a', this)"></div>
+                    </div>
+                </div>
+
+                <button type="button" class="btn-generate" onclick="generateCV()">
+                    Générer mon CV Premium
+                </button>
+            </form>
+        </aside>
+
+        <div class="resizer" id="resizer"></div>
+
+        <!-- ══════════ APERÇU (Zone Droite) ══════════ -->
+        <section class="preview-panel">
+            <div class="preview-actions">
+                <button class="btn-download" onclick="downloadCV()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                    Télécharger en PDF
+                </button>
+            </div>
+            
+            <div id="cvDoc">
+                <div class="empty-state">
+                    <div class="empty-icon">📄</div>
+                    <h3>Prêt à briller ?</h3>
+                    <p>Commencez à remplir le formulaire pour voir votre CV prendre vie ici.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="scripte.js"></script>
+</body>
+</html>
